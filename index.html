@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check this out!</title>
+<style>
+    body {
+        font-family: Arial;
+        padding:50px;
+        background:#f0f0f0;
+        text-align:center;
+    }
+    a {
+        font-size:20px;
+        text-decoration:none;
+        color:#333;
+        background:#fff;
+        padding:15px 25px;
+        border-radius:5px;
+        border:1px solid #ccc;
+        cursor:pointer;
+        transition:0.3s;
+    }
+    a:hover {
+        background:#333;
+        color:#fff;
+    }
+
+    /* Hearts for surprise */
+    .heart {
+        position:absolute;
+        width:20px;
+        height:20px;
+        background:red;
+        clip-path: polygon(
+            50% 0%, 61% 10%, 70% 20%, 80% 35%, 85% 50%, 80% 65%, 
+            70% 80%, 50% 100%, 30% 80%, 20% 65%, 15% 50%, 20% 35%, 
+            30% 20%, 39% 10%
+        );
+        animation: fall linear infinite;
+        opacity:0.8;
+    }
+    @keyframes fall {
+        0% {transform:translateY(0) rotate(0deg);}
+        100% {transform:translateY(100vh) rotate(360deg);}
+    }
+</style>
+</head>
+<body>
+
+<h1>Hey, check this link! 👀</h1>
+<a href="#" id="surpriseLink">Click here to see something special</a>
+
+<script>
+document.getElementById('surpriseLink').addEventListener('click', function(e){
+    e.preventDefault(); // link ko normal page reload se rokta hai
+
+    // Clear current content
+    document.body.innerHTML = '<h1>lan fad la 🍆</h1><h2>Surprise! ❤️</h2>';
+
+    // Create hearts
+    for(let i=0;i<50;i++){
+        let heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random()*window.innerWidth + 'px';
+        heart.style.animationDuration = (2 + Math.random()*3)+'s';
+        document.body.appendChild(heart);
+    }
+});
+</script>
+
+</body>
+</html>
